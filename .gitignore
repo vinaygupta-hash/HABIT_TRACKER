@@ -1,0 +1,13 @@
+# Environments and caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Database and IDE
+instance/site.db
+.vscode/
+
+# Private practice files and notes
+meanwhile_practice.py
+Flask Notes

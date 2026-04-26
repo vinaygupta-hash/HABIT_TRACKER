@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+
+    <h2 style="margin-bottom:25px;">
+        Welcome back, {{ current_user.username }} 👋
+    </h2>
+
+    <!-- Add Habit -->
+    <div style="margin-bottom:30px;">
+        <h3>Add Habit</h3>
+        <form method="POST" action="/create_habit">
+            <input type="text" name="name" placeholder="Habit name" required>
+            <button type="submit">Add</button>
+        </form>
+    </div>
+
+    <!-- Habit List -->
+    <h3>Your Habits</h3>
+
+    {% if habit_data|length == 0 %}
+        <p style="margin-top:20px; color:#aaa;">
+            No habits yet. Start building one 🚀
+        </p>
+    {% endif %}
+
+    {% for item in habit_data %}
+    <div style="
+        margin:15px 0;
+        padding:15px 20px;
+        background:#3a3a4f;
+        border-radius:12px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    ">
+
+        <!-- Left Side -->
+        <div>
+            <div style="font-size:18px; font-weight:bold;">
+                {{ item.habit.name }}
+            </div>
+
+            <div style="margin-top:6px; font-size:14px;">
+                🔥 Streak: 
+                <span style="
+                    color: {% if item.streak >= 5 %}#4CAF50{% else %}#ff9800{% endif %};
+                    font-weight:bold;
+                ">
+                    {{ item.streak }}
+                </span>
+            </div>
+        </div>
+
+        <!-- Right Side Button -->
+        <form method="POST" action="/mark_complete">
+            <input type="hidden" name="habit_id" value="{{ item.habit.id }}">
+            <button style="
+                padding:8px 14px;
+                background:#4CAF50;
+                border:none;
+                border-radius:6px;
+                cursor:pointer;
+                font-weight:bold;
+            ">
+                ✔ Done
+            </button>
+        </form>
+
+    </div>
+    {% endfor %}
+
+    <!-- Logout -->
+    <div style="margin-top:30px;">
+        <a href="/logout" style="color:#ff6b6b; text-decoration:none;">
+            Logout
+        </a>
+    </div>
+
+</div>
+{% endblock %}
